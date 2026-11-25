@@ -1,12 +1,17 @@
 CompileFlags:
     Add:
         [
+            --target=arm-none-eabi,
             -Wno-unknown-attributes,
             -Wno-maybe-uninitialized,
             -Wno-unknown-warning-option,
             -Wno-pointer-to-int-cast,
             -Wno-int-to-void-pointer-cast,
             -DPROGMEM=,
+            -isystem,
+            C:/Software/QMK_MSYS/opt/qmk/lib/gcc/arm-none-eabi/15.2.0/include,
+            -isystem,
+            C:/Software/QMK_MSYS/opt/qmk/lib/gcc/arm-none-eabi/15.2.0/include-fixed,
         ]
     Remove:
         [
@@ -20,6 +25,7 @@ CompileFlags:
             -mcall-prologues,
             -D__has_include*,
             -mlra,
+
         ]
     Compiler: clang
 Diagnostics:
