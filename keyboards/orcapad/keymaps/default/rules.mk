@@ -1,4 +1,5 @@
 ENCODER_MAP_ENABLE = yes
+ifdef QUANTUM_PAINTER_LVGL_INTEGRATION
 SRC += lv_orcapad.c
 SRC += \
 	lv_font_vt323_8.c \
@@ -11,4 +12,5 @@ SRC += \
 	orca_spin5.c \
 	orca_spin6.c \
 	orca_spin7.c \
-	orca_spin8.c 
+	orca_spin8.c
+endif

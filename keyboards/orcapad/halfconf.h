@@ -20,4 +20,4 @@
 
 #define HAL_USE_I2C TRUE
 
-#include_next "C:\Users\timot\qmk_firmware\keyboards\orcapad\halfconf.h"
+#include_next "C:\Users\timot\GIT\qmk_firmware\keyboards\orcapad\halfconf.h"
