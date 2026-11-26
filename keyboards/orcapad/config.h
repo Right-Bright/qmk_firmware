@@ -18,6 +18,8 @@
 
 #pragma once
 
+#define HOLD_ON_OTHER_KEY_PRESS
+
 #undef RGBLIGHT_LED_COUNT
 #define RGBLIGHT_LED_COUNT 14
 #define RGBLIGHT_LAYERS
