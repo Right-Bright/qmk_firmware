@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+#include "color.h"
 #include "rgblight.h"
 #include "print.h"
 #include QMK_KEYBOARD_H
@@ -55,7 +56,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         A(KC_S),          S(KC_O),     S(KC_L)
     ),
     [_RGB] = LAYOUT (
-        LT(0, KC_NO),     UG_TOGG,     LT(0, KC_NO),
+        LT(0, KC_NO),     UG_TOGG,     UG_HUE_CYCLE,
         UG_SPDU,          UG_PREV,     UG_NEXT,
         UG_SPDD,          UG_HUED,     UG_HUEU
     )
@@ -66,8 +67,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #define LAYER_CYCLE_START 0
 #define LAYER_CYCLE_END 2
 
+#ifdef RGBLIGHT_ENABLE
 //Define var that holds the starting index for the last static color chosen
 static uint8_t currentrgb_color = 0;
+#endif
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
@@ -115,23 +118,30 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             //lv_layer = 3;
             return false;
         }
-#ifdef RGBLIGHT_ENABLE
     case UG_HUE_CYCLE:
         if (record->event.pressed) {
+            #ifdef RGBLIGHT_ENABLE
             uint8_t colors_list[] = {HSV_WHITE, HSV_AZURE, HSV_BLUE, HSV_CYAN, HSV_TURQUOISE, HSV_TEAL, HSV_SPRINGGREEN, HSV_GREEN, HSV_CHARTREUSE, HSV_YELLOW, HSV_GOLD, HSV_GOLDENROD, HSV_ORANGE, HSV_CORAL, HSV_PINK, HSV_RED, HSV_MAGENTA, HSV_PURPLE};
             uint8_t new_color = currentrgb_color + 3;
             if (new_color > (uint8_t)sizeof(colors_list)) {
                 new_color = colors_list[0];
             }
-            rgblight_sethsv(colors_list[new_color], colors_list[new_color+1], colors_list[new_color+3]);
+
+            rgblight_sethsv(colors_list[new_color], colors_list[new_color+1], colors_list[new_color+2]);
+            //restore previous brightness of Status Bar because for some reason sethsv() does not only affect the effect range LEDs
+            rgblight_sethsv_range(HSV_WHITE, 0, 5);
+
             currentrgb_color = new_color;
+            #ifdef CONSOLE_ENABLE
+                uprintf("New RGB color: %d\n", currentrgb_color);
+            #endif
             //update lvgl var for color here
             //Is there gonna be an error cuz var types dont match.. :(
             //lv_rgb_color = (int32_t)new_color;
 
             return false;
+            #endif
         }
-#endif
     default:
         return true;
   }
